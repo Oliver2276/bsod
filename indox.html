@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BSOD Simulado</title>
+<style>
+  body, html {
+    margin: 0; padding: 0;
+    height: 100%;
+    background-color: #0078D7; /* azul Windows 10 */
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 4rem;
+    margin: 0 0 20px;
+  }
+  p {
+    font-size: 1.3rem;
+    margin: 5px 0;
+    max-width: 400px;
+  }
+  #resolve-btn {
+    margin-top: 40px;
+    background: white;
+    color: #0078D7;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 30px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  #resolve-btn:hover {
+    background-color: #e6e6e6;
+  }
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 3rem;
+    }
+    p {
+      font-size: 1.1rem;
+    }
+    #resolve-btn {
+      font-size: 1rem;
+      padding: 12px 25px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <h1>:(</h1>
+  <p>Tu PC tuvo un problema y necesita reiniciarse.</p>
+  <p>Estamos recopilando información sobre el error y luego se reiniciará automáticamente.</p>
+  <p>0x0000007B (INACCESSIBLE_BOOT_DEVICE)</p>
+  <br />
+  <p>Si llamas a una persona de soporte técnico, dale esta información:</p>
+  <p>STOP CODE: FAKE_BSOD_SIMULATION</p>
+
+  <button id="resolve-btn">Resolver todo</button>
+
+  <script>
+    document.getElementById('resolve-btn').addEventListener('click', () => {
+      // Volver al inicio
+      window.location.href = 'index.html';
+    });
+  </script>
+
+</body>
+</html>

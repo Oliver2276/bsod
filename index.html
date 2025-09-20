@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inicio - No Tocar</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body, html {
+    margin: 0; padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #container {
+    text-align: center;
+    padding: 20px;
+  }
+  #no-tocar-btn {
+    background-color: #c00;
+    border: none;
+    border-radius: 10px;
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.3s ease;
+  }
+  #no-tocar-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    position: relative;
+  }
+  #no-tocar-btn.tachado::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: white;
+    transform: rotate(-30deg);
+    pointer-events: none;
+  }
+  #message {
+    margin-top: 20px;
+    font-size: 1.3rem;
+    display: none;
+  }
+  @media (max-width: 600px) {
+    #no-tocar-btn {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="container">
+  <button id="no-tocar-btn">NO TOCAR</button>
+  <div id="message"></div>
+</div>
+
+<script>
+  const btn = document.getElementById('no-tocar-btn');
+  const msg = document.getElementById('message');
+
+  // Verificar si ya tocó el botón (localStorage)
+  if(localStorage.getItem('tocado') === 'true'){
+    btn.disabled = true;
+    btn.classList.add('tachado');
+  }
+
+  btn.addEventListener('click', () => {
+    btn.style.display = 'none';
+    msg.textContent = "te dije que no lo presiones, pero te ganó la curiosidad";
+    msg.style.display = 'block';
+
+    // Guardar que ya tocó
+    localStorage.setItem('tocado', 'true');
+
+    setTimeout(() => {
+      window.location.href = 'indox.html';
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
